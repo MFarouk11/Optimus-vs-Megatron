@@ -33,3 +33,34 @@ public:
         return chance < accuracy;
     }
 };
+
+
+//Character Class
+class Character {
+private:
+    string name;
+    int health;
+    vector<Weapon> weapons;
+
+public:
+    Character(string n, int h) : name(n), health(h) {
+
+    }
+
+    void addWeapon(const Weapon &w) {
+        weapons.push_back(w);
+    }
+
+    string getname()  
+    { 
+        return name; 
+    }
+    int gethealth()  
+    { 
+        return health; 
+    }
+    bool isalive()  
+    { 
+        return health > 0; 
+    }
+};
