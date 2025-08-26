@@ -63,4 +63,20 @@ public:
     { 
         return health > 0; 
     }
+void attack(Character &opponent) {
+        int index = rand() % weapons.size();
+        Weapon weapon = weapons[index];
+
+        cout << name << " attacks with " << weapon.getname();
+
+        if (weapon.tryhit()) {
+            opponent.health -= weapon.getdamege();
+            if (opponent.health < 0) opponent.health = 0;
+            cout << " → HIT (" << weapon.getdamege() << " damege)\n";
+        } else {
+            cout << "MISS\n";
+        }
+
+        cout << opponent.getname() << " health = " << opponent.gethealth() << "\n\n";
+    }
 };
