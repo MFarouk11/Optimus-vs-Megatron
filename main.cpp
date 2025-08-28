@@ -72,7 +72,7 @@ void attack(Character &opponent) {
         if (weapon.tryhit()) {
             opponent.health -= weapon.getdamege();
             if (opponent.health < 0) opponent.health = 0;
-            cout << " → HIT (" << weapon.getdamege() << " damege)\n";
+            cout << " HIT (" << weapon.getdamege() << " damege)\n";
         } else {
             cout << "MISS\n";
         }
@@ -80,3 +80,24 @@ void attack(Character &opponent) {
         cout << opponent.getname() << " health = " << opponent.gethealth() << "\n\n";
     }
 };
+
+
+
+
+
+int main() {
+    srand(time(0));
+
+    Character optimus("Optimus Prime", 100);
+    Character megatron("Megatron", 100);
+
+    optimus.addWeapon(Weapon("Shoulder Canon", 45, 0.25));
+    optimus.addWeapon(Weapon("Ion Rifle", 6, 1.0));
+    optimus.addWeapon(Weapon("Energon Swords", 12, 0.8));
+
+    megatron.addWeapon(Weapon("Tank Mode", 60, 0.15));
+    megatron.addWeapon(Weapon("Fusion Cannon", 9, 0.9));
+    megatron.addWeapon(Weapon("Fusion Sword", 18, 0.7));
+
+    cout << "--Optimus Prime vs Megatron Battle Simulator--\n\n";
+}
