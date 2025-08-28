@@ -100,4 +100,18 @@ int main() {
     megatron.addWeapon(Weapon("Fusion Sword", 18, 0.7));
 
     cout << "--Optimus Prime vs Megatron Battle Simulator--\n\n";
+    while (optimus.isalive() && megatron.isalive()) 
+    {
+         optimus.attack(megatron); 
+         if (!megatron.isalive()) break; megatron.attack(optimus); 
+        } 
+if (optimus.isalive()) 
+{ 
+    cout << "Optimus Prime Wins\n"; 
+} 
+else 
+{
+     cout << "Megatron Wins\n"; 
+} 
+cout << "Fight Over\n"; return 0; 
 }
